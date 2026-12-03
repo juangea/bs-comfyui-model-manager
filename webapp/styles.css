@@ -369,3 +369,21 @@ input[type="checkbox"] { accent-color: var(--red-500); width: 15px; height: 15px
 /* ---------- Ajustes ---------- */
 .token-row { margin: 6px 0 4px; }
 .token-row .grow-input { flex: 1; min-width: 200px; font-family: var(--font-mono); font-size: 12px; }
+
+/* ---------- Panel estrecho ----------
+   Cabecera compacta en dos filas (marca + botones / pestañas): sin ella, las pestañas, los ajustes y
+   el idioma se salían por la derecha con el ancho por defecto de la barra lateral. */
+@media (max-width: 620px) {
+  .topbar { flex-wrap: wrap; gap: 8px; padding: 7px 10px; background: var(--surface-raised); backdrop-filter: none; }
+  .brand { gap: 8px; }
+  .brand-name { font-size: 11.5px; white-space: nowrap; }
+  .brand-app { font-size: 9px; letter-spacing: 0.16em; white-space: nowrap; }
+  .brand-logo { height: 26px; width: 26px; }
+  .tabs { order: 3; flex-basis: 100%; flex-wrap: wrap; gap: 2px; min-width: 0; }
+  .tab { padding: 4px 8px; font-size: 12.5px; white-space: nowrap; }
+  .header-right { gap: 6px; flex-shrink: 0; }
+  .help-btn { width: 22px; height: 22px; font-size: 12px; }
+  .lang-btn { padding: 3px 6px; font-size: 10.5px; letter-spacing: 0; }
+  .view { padding: 10px; }
+  .panel { padding: 10px; margin-bottom: 10px; }
+}

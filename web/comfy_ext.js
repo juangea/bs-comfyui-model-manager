@@ -12,6 +12,33 @@ const APP_URL = "/bs_model_manager/";
 // (p. ej. de una versión anterior del nodo) junto a un app.js nuevo.
 const appUrl = () => APP_URL + "?t=" + Date.now();
 
+const SIDEBAR_ICON = "bsmm-sidebar-icon";
+const TOOLTIP = {
+  en: "BS Model Manager — download and manage your models",
+  es: "BS Model Manager — descarga y gestiona tus modelos",
+};
+
+function tooltip() {
+  let lang = "en";
+  try { lang = localStorage.getItem("bsmm_lang") || "en"; } catch (e) { /* almacenamiento bloqueado */ }
+  return TOOLTIP[lang] || TOOLTIP.en;
+}
+
+// El icono de la barra lateral, en el círculo rojo de la marca (igual que el Workflow Manager).
+function installSidebarIconStyle() {
+  const style = document.createElement("style");
+  style.textContent = `
+    i.${SIDEBAR_ICON} {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.9em; height: 1.9em; border-radius: 50%;
+      font-size: 14px; line-height: 1;
+      background: #AC1F23; color: #FAF0DC;
+    }
+    button:hover i.${SIDEBAR_ICON} { background: #C24145; }
+  `;
+  document.head.appendChild(style);
+}
+
 // Puente hacia el grafo de ComfyUI: recoge los modelos declarados por el workflow
 // (`node.properties.models` = [{name, url, directory}], incl. subgrafos). La app del iframe
 // (mismo origen) lo invoca como `window.parent.bsmmCollectWorkflowModels()`.
@@ -90,13 +117,14 @@ function addFloatingButton() {
 app.registerExtension({
   name: "bonestudio.model_manager",
   async setup() {
+    installSidebarIconStyle();
     try {
       if (app.extensionManager && app.extensionManager.registerSidebarTab) {
         app.extensionManager.registerSidebarTab({
           id: "bs-model-manager",
-          icon: "pi pi-download",
-          title: "BS Models",
-          tooltip: "BS Model Manager — descargar y gestionar modelos",
+          icon: `pi pi-download ${SIDEBAR_ICON}`,
+          title: "BS-MM",
+          tooltip: tooltip(),
           type: "custom",
           render: buildIframe,
         });

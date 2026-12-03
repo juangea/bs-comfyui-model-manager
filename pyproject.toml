@@ -1,6 +1,6 @@
 [project]
 name = "bs-comfyui-model-manager"
-version = "1.0.6"
+version = "1.0.7"
 description = "Download models from HuggingFace (no API key) and manage your local ComfyUI models (list, move, delete) from a built-in panel."
 authors = [
     { name = "Enob-Studio S.L." },
@@ -24,4 +24,4 @@ Repository = "https://github.com/juangea/bs-comfyui-model-manager"
 [tool.comfy]
 PublisherId = "bonestudio"
 DisplayName = "Bone-Studio Model Manager"
-Icon = ""
+Icon = "https://raw.githubusercontent.com/juangea/bs-comfyui-model-manager/main/docs/icon.png"
